@@ -59,7 +59,14 @@ const products=[
 {id:23,n:'حقيبة كمبيوتر محمول',c:'ملحقات الكمبيوتر',e:'💼',d:'حقيبة حماية بأحجام مختلفة'},
 {id:24,n:'ذاكرة USB',c:'ملحقات الكمبيوتر',e:'💾',d:'وحدات تخزين — السعة عند الطلب'}
 ];
-let active='الكل',cart=JSON.parse(localStorage.getItem('rablo_cart')||'[]');
+const productImages={
+1:'https://kontakt.az/media/catalog/product/cache/7879779a33419e181769bd71b84a871f/t/m/tm-dg-sbp-1105-sm-2690.png',
+2:'https://www.allphones.com.au/media/catalog/product/s/a/samsung-galaxy-a25-5g-128gb-blue-black-5.jpg?image-type=image&store=allphones',
+3:'https://images.hindustantimes.com/tech/htmobile4/apple-iphone-13/colors/blue/apple-iphone-13-blue-1.jpg?height=263&width=263',
+4:'https://www.pbtech.co.nz/imgprod/M/P/MPHAPP514004__1.jpg?h=3801669728',
+5:'https://mi-home.ro/cdn/shop/files/14013_Redmi_Note_13-blue-1-1600px.png?v=1705925358&width=1946',
+6:'https://i05.appmifile.com/757_item_uk/27/12/2023/dffc61ad374189808d8c605a5d410d45.png?q=85&thumb=1'
+}; let active='الكل',cart=JSON.parse(localStorage.getItem('rablo_cart')||'[]');
 const $=id=>document.getElementById(id);
 function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',2200)}
 function renderCategories(){ $('categories').innerHTML=categories.map(c=>`<button class="chip ${c===active?'active':''}" onclick='setCategory(${JSON.stringify(c)})'>${c}</button>`).join('') }
