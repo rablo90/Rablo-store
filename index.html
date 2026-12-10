@@ -10,322 +10,207 @@
 
 <style>
 :root{
---navy:#101827;
---navy2:#17243a;
---blue:#2563eb;
---blue2:#dbeafe;
---bg:#f4f7fb;
---card:#fff;
---ink:#111827;
---muted:#64748b;
---line:#e5eaf1;
---green:#12845b;
+--navy:#101827;--blue:#2563eb;--bg:#f4f7fb;
+--card:#fff;--ink:#111827;--muted:#64748b;
+--line:#e5eaf1;--green:#12845b;
 --shadow:0 8px 28px #1018270c
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-margin:0;
-background:var(--bg);
-color:var(--ink);
+margin:0;background:var(--bg);color:var(--ink);
 font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
-.wrap{width:min(1120px,100% - 28px);margin:auto}
+.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
 
 header{
 background:linear-gradient(130deg,var(--navy),#1d3557);
-color:#fff;
-padding:15px 0 30px
+color:#fff;padding:15px 0 30px
 }
 .nav{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px
+display:flex;align-items:center;
+justify-content:space-between;gap:12px
 }
 .brand{
-font-weight:950;
-letter-spacing:1px;
-font-size:23px;
-direction:ltr
+font-weight:950;letter-spacing:1px;
+font-size:23px;direction:ltr
 }
 .brand span{color:#60a5fa}
 .tagline{font-size:11px;color:#cbd5e1;margin-top:2px}
 .nav-actions{display:flex;gap:8px}
 .nav-btn{
-background:#ffffff14;
-color:white;
+background:#ffffff14;color:white;
 border:1px solid #ffffff35;
-border-radius:12px;
-padding:9px 12px
+border-radius:12px;padding:9px 12px
 }
-
 .hero{
-padding:36px 0 12px;
-display:grid;
+padding:36px 0 12px;display:grid;
 grid-template-columns:1.5fr 1fr;
-gap:20px;
-align-items:center
+gap:20px;align-items:center
 }
 .hero h1{
 font-size:clamp(27px,5vw,43px);
-line-height:1.2;
-margin:0 0 12px
+line-height:1.2;margin:0 0 12px
 }
 .hero p{color:#dbeafe;line-height:1.9;margin:0 0 18px}
 .hero-visual{
 border:1px solid #ffffff25;
 background:linear-gradient(140deg,#ffffff18,#ffffff08);
-border-radius:24px;
-min-height:170px;
-display:grid;
-place-items:center;
+border-radius:24px;min-height:170px;
+display:grid;place-items:center;
 font-size:clamp(60px,10vw,100px);
 letter-spacing:8px
 }
 .cta{
-display:inline-block;
-background:#60a5fa;
-color:#071426;
-text-decoration:none;
-font-weight:800;
-padding:11px 18px;
-border-radius:12px
+display:inline-block;background:#60a5fa;
+color:#071426;text-decoration:none;
+font-weight:800;padding:11px 18px;border-radius:12px
 }
 
 main{padding:22px 0 40px}
+.section-title{
+display:flex;align-items:end;
+justify-content:space-between;gap:12px;
+margin:24px 0 13px
+}
+.section-title h2{font-size:21px;margin:0}
+.small{font-size:12px;color:var(--muted)}
+.categories{
+display:flex;gap:8px;overflow-x:auto;
+padding:2px 0 12px;scrollbar-width:thin
+}
+.chip{
+white-space:nowrap;border:1px solid var(--line);
+background:white;color:#334155;
+padding:9px 13px;border-radius:999px;font-size:13px
+}
+.chip.active{
+background:var(--navy);color:#fff;border-color:var(--navy)
+}
 .tools{
-display:grid;
-grid-template-columns:1fr 210px;
-gap:10px;
-margin-bottom:18px
+display:grid;grid-template-columns:1fr 210px;
+gap:10px;margin-bottom:18px
 }
 .searchbox,.selectbox{
-width:100%;
-background:white;
+width:100%;background:white;
 border:1px solid var(--line);
-border-radius:13px;
-padding:12px 14px;
-outline:none
+border-radius:13px;padding:12px 14px;outline:none
 }
 .searchbox:focus,.selectbox:focus{
 border-color:var(--blue);
 box-shadow:0 0 0 3px #2563eb18
 }
-.section-title{
-display:flex;
-align-items:end;
-justify-content:space-between;
-gap:12px;
-margin:24px 0 13px
-}
-.section-title h2{font-size:21px;margin:0}
-.small{font-size:12px;color:var(--muted)}
-
-.categories{
-display:flex;
-gap:8px;
-overflow-x:auto;
-padding:2px 0 12px;
-scrollbar-width:thin
-}
-.chip{
-white-space:nowrap;
-border:1px solid var(--line);
-background:white;
-color:#334155;
-padding:9px 13px;
-border-radius:999px;
-font-size:13px
-}
-.chip.active{
-background:var(--navy);
-color:#fff;
-border-color:var(--navy)
-}
 
 .grid{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
 gap:13px
 }
 .product{
-background:var(--card);
-border:1px solid var(--line);
-border-radius:17px;
-padding:12px;
+background:var(--card);border:1px solid var(--line);
+border-radius:17px;padding:12px;
 box-shadow:var(--shadow);
-display:flex;
-flex-direction:column;
-min-width:0
+display:flex;flex-direction:column;min-width:0
 }
 .visual{
-height:128px;
-border-radius:13px;
+height:145px;border-radius:13px;
 background:linear-gradient(145deg,#eff6ff,#f8fafc);
-display:grid;
-place-items:center;
-font-size:54px;
-overflow:hidden
+display:flex;align-items:center;justify-content:center;
+font-size:54px;overflow:hidden;padding:8px
 }
 .visual img{
-width:85%;
-height:85%;
-max-width:150px;
-max-height:105px;
-object-fit:contain;
-display:block;
-margin:auto
+width:100%;height:100%;
+max-width:160px;max-height:125px;
+object-fit:contain;display:block;margin:auto
 }
 .product h3{font-size:15px;margin:11px 0 5px}
 .meta{font-size:11px;color:#475569;margin-top:7px}
 .desc{
-font-size:12px;
-color:var(--muted);
-line-height:1.6;
-min-height:38px
+font-size:12px;color:var(--muted);
+line-height:1.7;min-height:40px
 }
 .price{
-font-weight:800;
-color:#1d4ed8;
-font-size:14px;
-margin:10px 0
+font-weight:800;color:#1d4ed8;
+font-size:14px;margin:10px 0
 }
-.actions{
-display:flex;
-gap:7px;
-margin-top:auto
-}
+.actions{display:flex;gap:7px;margin-top:auto}
 .primary,.secondary,.whatsapp{
-border:0;
-border-radius:10px;
-padding:10px 9px;
-font-weight:750;
-font-size:12px
+border:0;border-radius:10px;
+padding:10px 9px;font-weight:750;font-size:12px
 }
-.primary{
-background:var(--blue);
-color:white;
-flex:1
-}
+.primary{background:var(--blue);color:white;flex:1}
 .secondary{background:#eef2f7;color:#1e293b}
 .empty{
-grid-column:1/-1;
-text-align:center;
-padding:35px 10px;
-background:white;
+grid-column:1/-1;text-align:center;
+padding:35px 10px;background:white;
 border:1px dashed #cbd5e1;
-border-radius:15px;
-color:var(--muted)
+border-radius:15px;color:var(--muted)
 }
 
 .panel{
-background:white;
-border:1px solid var(--line);
-border-radius:17px;
-padding:16px;
-margin-top:18px
+background:white;border:1px solid var(--line);
+border-radius:17px;padding:16px;margin-top:18px
 }
 .panel h2{font-size:19px;margin:0 0 10px}
 .cart-row{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-padding:10px 0;
-border-bottom:1px solid var(--line)
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;
+padding:10px 0;border-bottom:1px solid var(--line)
 }
 .cart-row:last-child{border-bottom:0}
 .cart-name{font-size:13px;font-weight:700}
 .cart-qty{display:flex;align-items:center;gap:7px}
 .qty{
-border:1px solid var(--line);
-background:#f8fafc;
-border-radius:8px;
-padding:4px 9px
+border:1px solid var(--line);background:#f8fafc;
+border-radius:8px;padding:4px 9px
 }
-.remove{border:0;background:none;color:#dc2626;font-size:12px}
-
 .formgrid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
-margin-top:12px
+display:grid;grid-template-columns:1fr 1fr;
+gap:10px;margin-top:12px
 }
 .field label{
-display:block;
-font-size:12px;
-color:#475569;
-margin:0 0 5px
+display:block;font-size:12px;
+color:#475569;margin:0 0 5px
 }
 .field input,.field select{
-width:100%;
-padding:11px;
+width:100%;padding:11px;
 border:1px solid var(--line);
-border-radius:10px;
-background:#fff
+border-radius:10px;background:#fff
 }
 .whatsapp{
-background:#12845b;
-color:#fff;
-width:100%;
-margin-top:12px;
-padding:13px
+background:var(--green);color:#fff;
+width:100%;margin-top:12px;padding:13px
 }
 .note{
-font-size:12px;
-color:var(--muted);
-line-height:1.8;
-margin-top:9px
+font-size:12px;color:var(--muted);
+line-height:1.8;margin-top:9px
 }
-
 .features{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px;
-margin-top:18px
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:10px;margin-top:18px
 }
 .feature{
-background:#fff;
-border:1px solid var(--line);
-border-radius:14px;
-padding:13px;
-text-align:center
+background:#fff;border:1px solid var(--line);
+border-radius:14px;padding:13px;text-align:center
 }
 .feature b{display:block;font-size:13px;margin:5px 0}
 .feature span{font-size:11px;color:var(--muted)}
-
 footer{
-background:var(--navy);
-color:#cbd5e1;
-padding:24px 0;
-text-align:center;
-font-size:12px
+background:var(--navy);color:#cbd5e1;
+padding:24px 0;text-align:center;font-size:12px
 }
 .footer-brand{
-font-weight:900;
-color:#fff;
-font-size:18px;
-direction:ltr
+font-weight:900;color:#fff;font-size:18px;direction:ltr
 }
 .toast{
-position:fixed;
-bottom:18px;
-left:50%;
+position:fixed;bottom:18px;left:50%;
 transform:translateX(-50%);
-background:#111827;
-color:white;
-padding:11px 16px;
-border-radius:12px;
-box-shadow:var(--shadow);
-display:none;
-z-index:5;
-font-size:13px
+background:#111827;color:white;
+padding:11px 16px;border-radius:12px;
+box-shadow:var(--shadow);display:none;
+z-index:5;font-size:13px
 }
-.hidden{display:none!important}
 
 @media(max-width:850px){
 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -334,7 +219,7 @@ font-size:13px
 .hero{grid-template-columns:1fr;padding-top:27px}
 .hero-visual{min-height:110px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.visual{height:112px}
+.visual{height:125px}
 .tools{grid-template-columns:1fr}
 .formgrid{grid-template-columns:1fr}
 .features{grid-template-columns:1fr}
@@ -360,7 +245,6 @@ RABLO <span>STORE</span>
 </div>
 <div class="tagline">هواتف • إلكترونيات • إكسسوارات</div>
 </div>
-
 <div class="nav-actions">
 <button class="nav-btn" onclick="document.getElementById('catalog').scrollIntoView()">تسوّق</button>
 <button class="nav-btn" onclick="document.getElementById('cart').scrollIntoView()">🛒 السلة <b id="cartCount">0</b></button>
@@ -482,7 +366,7 @@ const products=[
 {id:24,n:'ذاكرة USB',c:'ملحقات الكمبيوتر',e:'💾',d:'وحدات تخزين — السعة عند الطلب'}
 ];
 
-/* صور المنتجات */
+/* صور الهواتف */
 const productImages={
 1:'https://kontakt.az/media/catalog/product/cache/7879779a33419e181769bd71b84a871f/t/m/tm-dg-sbp-1105-sm-2690.png',
 2:'https://images.samsung.com/is/image/samsung/p6pim/africa_en/sm-a256ezkhafc/gallery/africa-en-galaxy-a25-5g-sm-a256-sm-a256ezkhafc-539587641',
@@ -494,9 +378,16 @@ const productImages={
 
 let active='الكل';
 let cart=[];
+
 try{
-cart=JSON.parse(localStorage.getItem('rablo_cart')||'[]');
-if(!Array.isArray(cart))cart=[];
+const saved=JSON.parse(localStorage.getItem('rablo_cart')||'[]');
+if(Array.isArray(saved)){
+cart=saved.filter(x=>
+x&&Number.isInteger(x.id)&&
+products.some(p=>p.id===x.id)&&
+Number.isInteger(x.qty)&&x.qty>0
+);
+}
 }catch(error){cart=[]}
 
 const $=id=>document.getElementById(id);
@@ -521,19 +412,15 @@ renderProducts();
 }
 
 function renderProducts(){
-let q=$('search').value.trim().toLowerCase();
+const q=$('search').value.trim().toLowerCase();
 
 let arr=products.filter(p=>
 (active==='الكل'||p.c===active)&&
 (`${p.n} ${p.c} ${p.d}`).toLowerCase().includes(q)
 );
 
-if($('sort').value==='az'){
-arr.sort((a,b)=>a.n.localeCompare(b.n,'ar'));
-}
-if($('sort').value==='za'){
-arr.sort((a,b)=>b.n.localeCompare(a.n,'ar'));
-}
+if($('sort').value==='az')arr.sort((a,b)=>a.n.localeCompare(b.n));
+if($('sort').value==='za')arr.sort((a,b)=>b.n.localeCompare(a.n));
 
 $('resultCount').textContent=arr.length+' منتج';
 
@@ -541,8 +428,8 @@ $('products').innerHTML=arr.length?
 arr.map(p=>`
 <article class="product">
 <div class="visual">
-${productImages[p.id] ?
-`<img src="${productImages[p.id]}" alt="${p.n}" loading="lazy" onerror="this.parentElement.textContent='${p.e}'">`
+${productImages[p.id]?
+`<img src="${productImages[p.id]}" alt="${p.n}" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.textContent='${p.e}'">`
 :p.e}
 </div>
 <div class="meta">${p.c}</div>
@@ -551,7 +438,7 @@ ${productImages[p.id] ?
 <div class="price">السعر عند الطلب</div>
 <div class="actions">
 <button class="primary" onclick="addToCart(${p.id})">أضف للسلة</button>
-<button class="secondary" aria-label="اطلب عبر واتساب" onclick="quickOrder(${p.id})">اطلب</button>
+<button class="secondary" onclick="quickOrder(${p.id})">اطلب</button>
 </div>
 </article>
 `).join('')
@@ -590,7 +477,7 @@ return;
 }
 
 $('cartItems').innerHTML=cart.map(x=>{
-let p=products.find(y=>y.id===x.id);
+const p=products.find(y=>y.id===x.id);
 if(!p)return '';
 return `
 <div class="cart-row">
@@ -609,7 +496,7 @@ return `
 
 function orderText(){
 return cart.map(x=>{
-let p=products.find(y=>y.id===x.id);
+const p=products.find(y=>y.id===x.id);
 return p?`• ${p.n} — الكمية: ${x.qty}`:'';
 }).filter(Boolean).join('\n');
 }
@@ -620,17 +507,17 @@ toast('السلة فارغة');
 return;
 }
 
-let name=$('customer').value.trim();
-let phone=$('phone').value.trim();
-let wilaya=$('wilaya').value;
-let commune=$('commune').value.trim();
+const name=$('customer').value.trim();
+const phone=$('phone').value.trim();
+const wilaya=$('wilaya').value;
+const commune=$('commune').value.trim();
 
 if(!name||!phone||!wilaya||!commune){
 toast('أكمل الاسم والهاتف والولاية والعنوان');
 return;
 }
 
-let msg=`السلام عليكم، أريد طلب المنتجات التالية من RABLO STORE:
+const msg=`السلام عليكم، أريد طلب المنتجات التالية من RABLO STORE:
 ${orderText()}
 
 الاسم: ${name}
@@ -640,15 +527,14 @@ ${orderText()}
 
 من فضلكم أكدوا السعر والتوفر ومصاريف التوصيل.`;
 
-window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
 }
 
 function quickOrder(id){
-let p=products.find(x=>x.id===id);
+const p=products.find(x=>x.id===id);
 if(!p)return;
-
-let msg=`السلام عليكم، أريد الاستفسار وطلب: ${p.n}. من فضلكم أكدوا السعر والتوفر ومصاريف التوصيل.`;
-window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+const msg=`السلام عليكم، أريد الاستفسار وطلب: ${p.n}. من فضلكم أكدوا السعر والتوفر ومصاريف التوصيل.`;
+window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
 }
 
 const wilayas=[
@@ -665,13 +551,14 @@ const wilayas=[
 
 $('wilaya').insertAdjacentHTML(
 'beforeend',
-wilayas.map(w=>`<option>${w}</option>`).join('')
+wilayas.map(w=>`<option value="${w}">${w}</option>`).join('')
 );
 
 $('search').addEventListener('input',renderProducts);
 $('sort').addEventListener('change',renderProducts);
 $('year').textContent=new Date().getFullYear();
 
+saveCart();
 renderCategories();
 renderProducts();
 renderCart();
