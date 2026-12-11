@@ -68,7 +68,6 @@ display:inline-block;background:#60a5fa;
 color:#071426;text-decoration:none;
 font-weight:800;padding:11px 18px;border-radius:12px
 }
-
 main{padding:22px 0 40px}
 .section-title{
 display:flex;align-items:end;
@@ -102,7 +101,6 @@ border-radius:13px;padding:12px 14px;outline:none
 border-color:var(--blue);
 box-shadow:0 0 0 3px #2563eb18
 }
-
 .grid{
 display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
 gap:13px
@@ -120,8 +118,7 @@ display:flex;align-items:center;justify-content:center;
 font-size:54px;overflow:hidden;padding:10px
 }
 .visual img{
-width:100%;height:100%;
-max-width:100%;max-height:100%;
+width:100%;height:100%;max-width:100%;max-height:100%;
 object-fit:contain;object-position:center;
 display:block;padding:5px;margin:auto;
 transition:transform .25s ease
@@ -138,7 +135,7 @@ font-weight:800;color:#1d4ed8;
 font-size:14px;margin:10px 0
 }
 .actions{display:flex;gap:7px;margin-top:auto}
-.primary,.secondary,.whatsapp{
+.primary,.secondary,.whatsapp,.danger,.continue,.clear-cart{
 border:0;border-radius:10px;
 padding:10px 9px;font-weight:750;font-size:12px
 }
@@ -158,14 +155,30 @@ border-radius:17px;padding:16px;margin-top:18px
 .cart-row{
 display:flex;justify-content:space-between;
 align-items:center;gap:10px;
-padding:10px 0;border-bottom:1px solid var(--line)
+padding:13px 0;border-bottom:1px solid var(--line)
 }
 .cart-row:last-child{border-bottom:0}
 .cart-name{font-size:13px;font-weight:700}
 .cart-qty{display:flex;align-items:center;gap:7px}
 .qty{
 border:1px solid var(--line);background:#f8fafc;
-border-radius:8px;padding:4px 9px
+border-radius:8px;padding:5px 10px
+}
+.danger{
+background:#fee2e2;color:#b91c1c;
+padding:7px 10px
+}
+.cart-tools{
+display:flex;gap:8px;flex-wrap:wrap;
+margin-top:14px
+}
+.continue{
+background:#eef2ff;color:#1d4ed8;
+padding:11px 14px
+}
+.clear-cart{
+background:#fff1f2;color:#be123c;
+padding:11px 14px
 }
 .formgrid{
 display:grid;grid-template-columns:1fr 1fr;
@@ -247,10 +260,11 @@ RABLO <span>STORE</span>
 <div class="tagline">هواتف • إلكترونيات • إكسسوارات</div>
 </div>
 <div class="nav-actions">
-<button class="nav-btn" onclick="document.getElementById('catalog').scrollIntoView()">تسوّق</button>
-<button class="nav-btn" onclick="document.getElementById('cart').scrollIntoView()">🛒 السلة <b id="cartCount">0</b></button>
+<button class="nav-btn" onclick="goShopping()">تسوّق</button>
+<button class="nav-btn" onclick="goCart()">🛒 السلة <b id="cartCount">0</b></button>
 </div>
 </nav>
+
 <div class="hero">
 <div>
 <h1>كل التكنولوجيا اللي تحتاجها في مكان واحد</h1>
@@ -283,6 +297,12 @@ RABLO <span>STORE</span>
 <div id="cartItems">
 <p class="small">السلة فارغة حالياً. أضف المنتجات التي تريدها.</p>
 </div>
+
+<div class="cart-tools">
+<button class="continue" onclick="goShopping()">← مواصلة التسوق</button>
+<button class="clear-cart" onclick="clearCart()">إفراغ السلة</button>
+</div>
+
 <div class="formgrid">
 <div class="field">
 <label for="customer">الاسم الكامل</label>
@@ -301,6 +321,7 @@ RABLO <span>STORE</span>
 <input id="commune" placeholder="البلدية والحي">
 </div>
 </div>
+
 <button class="whatsapp" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
 <p class="note">الأسعار والتوفر ومصاريف التوصيل تُؤكَّد مع المتجر قبل تثبيت الطلب. لا يتم الدفع من خلال هذا الموقع؛ الطلب يُرسل عبر واتساب فقط.</p>
 </section>
@@ -320,6 +341,7 @@ RABLO <span>STORE</span>
 <p>© <span id="year"></span> RABLO STORE</p>
 </div>
 </footer>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -360,7 +382,6 @@ const products=[
 {id:24,n:'ذاكرة USB',c:'ملحقات الكمبيوتر',e:'💾',d:'وحدات تخزين — السعة عند الطلب'}
 ];
 
-/* صور المنتجات */
 const productImages={
 1:'https://kontakt.az/media/catalog/product/cache/7879779a33419e181769bd71b84a871f/t/m/tm-dg-sbp-1105-sm-2690.png',
 2:'https://images.samsung.com/is/image/samsung/p6pim/africa_en/sm-a256ezkhafc/gallery/africa-en-galaxy-a25-5g-sm-a256-sm-a256ezkhafc-539587641',
@@ -368,7 +389,6 @@ const productImages={
 4:'https://www.pbtech.co.nz/imgprod/M/P/MPHAPP514004__1.jpg?h=3801669728',
 5:'https://i02.appmifile.com/mi-com-product/fly-birds/redmi-note-13/PC/bac9e4d29124ae838486e7f567d14361.jpg',
 6:'https://i05.appmifile.com/757_item_uk/27/12/2023/dffc61ad374189808d8c605a5d410d45.png?q=85&thumb=1',
-
 7:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80',
 8:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=700&q=80',
 9:'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=700&q=80',
@@ -407,11 +427,18 @@ const $=id=>document.getElementById(id);
 
 function toast(msg){
 const box=$('toast');
-if(!box)return;
 box.textContent=msg;
 box.style.display='block';
 clearTimeout(window.toastTimer);
 window.toastTimer=setTimeout(()=>box.style.display='none',2200);
+}
+
+function goShopping(){
+$('catalog').scrollIntoView({behavior:'smooth'});
+}
+
+function goCart(){
+$('cart').scrollIntoView({behavior:'smooth'});
 }
 
 function renderCategories(){
@@ -443,13 +470,7 @@ arr.map(p=>`
 <article class="product">
 <div class="visual">
 ${productImages[p.id]?
-`<img
-src="${productImages[p.id]}"
-alt="${p.n}"
-loading="lazy"
-decoding="async"
-onerror="this.remove();this.parentElement.textContent='${p.e}'"
->`
+`<img src="${productImages[p.id]}" alt="${p.n}" loading="lazy" decoding="async" onerror="this.remove();this.parentElement.textContent='${p.e}'">`
 :p.e}
 </div>
 <div class="meta">${p.c}</div>
@@ -489,6 +510,25 @@ saveCart();
 renderCart();
 }
 
+function removeFromCart(id){
+cart=cart.filter(x=>x.id!==id);
+saveCart();
+renderCart();
+toast('تم حذف المنتج من السلة');
+}
+
+function clearCart(){
+if(!cart.length){
+toast('السلة فارغة بالفعل');
+return;
+}
+if(!confirm('هل تريد إفراغ سلة المشتريات بالكامل؟'))return;
+cart=[];
+saveCart();
+renderCart();
+toast('تم إفراغ السلة');
+}
+
 function renderCart(){
 $('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
 $('cartSubtitle').textContent=cart.length?'('+cart.length+' أصناف)':'';
@@ -506,11 +546,12 @@ return `
 <div>
 <div class="cart-name">${p.n}</div>
 <div class="small">السعر عند الطلب</div>
+<button class="danger" onclick="removeFromCart(${p.id})">حذف المنتج</button>
 </div>
 <div class="cart-qty">
-<button class="qty" onclick="changeQty(${p.id},-1)">−</button>
+<button class="qty" onclick="changeQty(${p.id},-1)" aria-label="تقليل الكمية">−</button>
 <b>${x.qty}</b>
-<button class="qty" onclick="changeQty(${p.id},1)">+</button>
+<button class="qty" onclick="changeQty(${p.id},1)" aria-label="زيادة الكمية">+</button>
 </div>
 </div>`;
 }).join('');
@@ -519,7 +560,7 @@ return `
 function orderText(){
 return cart.map(x=>{
 const p=products.find(y=>y.id===x.id);
-return p?`• ${p.n} — الكمية: ${x.qty}`:'';
+return p?`- ${p.n} | الكمية: ${x.qty}`:'';
 }).filter(Boolean).join('\n');
 }
 
@@ -528,6 +569,7 @@ if(!cart.length){
 toast('السلة فارغة');
 return;
 }
+
 const name=$('customer').value.trim();
 const phone=$('phone').value.trim();
 const wilaya=$('wilaya').value;
@@ -538,17 +580,25 @@ toast('أكمل الاسم والهاتف والولاية والعنوان');
 return;
 }
 
-const msg=`السلام عليكم، أريد طلب المنتجات التالية من RABLO STORE:
+const totalItems=cart.reduce((s,x)=>s+x.qty,0);
+
+const msg=`السلام عليكم، أريد تأكيد طلبي من RABLO STORE.
+
+المنتجات:
 ${orderText()}
 
+مجموع القطع: ${totalItems}
+
+معلومات الزبون:
 الاسم: ${name}
 رقم الهاتف: ${phone}
 الولاية: ${wilaya}
-البلدية/العنوان: ${commune}
+البلدية والعنوان: ${commune}
 
-من فضلكم أكدوا السعر والتوفر ومصاريف التوصيل.`;
+يرجى تأكيد الأسعار والتوفر ومصاريف التوصيل. شكراً لكم.`;
 
-window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);
+window.open(url,'_blank');
 }
 
 function quickOrder(id){
