@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -126,7 +127,6 @@ display:block;padding:5px;margin:auto;
 transition:transform .25s ease
 }
 .product:hover .visual img{transform:scale(1.06)}
-
 .product h3{font-size:15px;margin:11px 0 5px}
 .meta{font-size:11px;color:#475569;margin-top:7px}
 .desc{
@@ -150,7 +150,6 @@ padding:35px 10px;background:white;
 border:1px dashed #cbd5e1;
 border-radius:15px;color:var(--muted)
 }
-
 .panel{
 background:white;border:1px solid var(--line);
 border-radius:17px;padding:16px;margin-top:18px
@@ -214,7 +213,6 @@ padding:11px 16px;border-radius:12px;
 box-shadow:var(--shadow);display:none;
 z-index:5;font-size:13px
 }
-
 @media(max-width:850px){
 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -253,7 +251,6 @@ RABLO <span>STORE</span>
 <button class="nav-btn" onclick="document.getElementById('cart').scrollIntoView()">🛒 السلة <b id="cartCount">0</b></button>
 </div>
 </nav>
-
 <div class="hero">
 <div>
 <h1>كل التكنولوجيا اللي تحتاجها في مكان واحد</h1>
@@ -270,9 +267,7 @@ RABLO <span>STORE</span>
 <h2>تسوّق حسب احتياجك</h2>
 <span class="small" id="resultCount"></span>
 </div>
-
 <div class="categories" id="categories"></div>
-
 <div class="tools">
 <input class="searchbox" id="search" type="search" placeholder="ابحث عن هاتف، سماعة، كمبيوتر..." aria-label="ابحث عن منتج">
 <select class="selectbox" id="sort">
@@ -281,7 +276,6 @@ RABLO <span>STORE</span>
 <option value="za">الاسم: ي إلى أ</option>
 </select>
 </div>
-
 <div class="grid" id="products"></div>
 
 <section class="panel" id="cart">
@@ -289,7 +283,6 @@ RABLO <span>STORE</span>
 <div id="cartItems">
 <p class="small">السلة فارغة حالياً. أضف المنتجات التي تريدها.</p>
 </div>
-
 <div class="formgrid">
 <div class="field">
 <label for="customer">الاسم الكامل</label>
@@ -308,7 +301,6 @@ RABLO <span>STORE</span>
 <input id="commune" placeholder="البلدية والحي">
 </div>
 </div>
-
 <button class="whatsapp" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
 <p class="note">الأسعار والتوفر ومصاريف التوصيل تُؤكَّد مع المتجر قبل تثبيت الطلب. لا يتم الدفع من خلال هذا الموقع؛ الطلب يُرسل عبر واتساب فقط.</p>
 </section>
@@ -328,7 +320,6 @@ RABLO <span>STORE</span>
 <p>© <span id="year"></span> RABLO STORE</p>
 </div>
 </footer>
-
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -378,29 +369,24 @@ const productImages={
 5:'https://i02.appmifile.com/mi-com-product/fly-birds/redmi-note-13/PC/bac9e4d29124ae838486e7f567d14361.jpg',
 6:'https://i05.appmifile.com/757_item_uk/27/12/2023/dffc61ad374189808d8c605a5d410d45.png?q=85&thumb=1',
 
-7:'https://s13emagst.akamaized.net/products/39628/39627677/images/res_ff1b7fe2e7c063fd2a2fc84339db264c.jpg',
-8:'https://s13emagst.akamaized.net/products/39628/39627677/images/res_ff1b7fe2e7c063fd2a2fc84339db264c.jpg',
-
-9:'https://p.globalsources.com/IMAGES/PDT/B5987807955/TWS-Earbuds-Dual-Mic-TWS-earphones-ENC-TWS-Earbuds.jpg',
-10:'https://p.globalsources.com/IMAGES/PDT/B5987807955/TWS-Earbuds-Dual-Mic-TWS-earphones-ENC-TWS-Earbuds.jpg',
-
-11:'https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc3/business_laptop_showdown_images.png',
-12:'https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc3/business_laptop_showdown_images.png',
-13:'https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc3/business_laptop_showdown_images.png',
-
-14:'https://cdn.media.amplience.net/i/xcite/665855-01?fmt=auto&img404=default&qlt=75&w=2048',
-15:'https://cdn.media.amplience.net/i/xcite/665855-01?fmt=auto&img404=default&qlt=75&w=2048',
-
-16:'https://coconutcases.com/cdn/shop/files/01_2e75b88b-3b66-496c-bd0d-b2b164affcdf.jpg?v=1771318365&width=1100',
-17:'https://coconutcases.com/cdn/shop/files/01_2e75b88b-3b66-496c-bd0d-b2b164affcdf.jpg?v=1771318365&width=1100',
-
-18:'https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=600&q=80',
-19:'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=80',
-20:'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80',
-21:'https://images.unsplash.com/photo-1612815154858-60aa4c59e8e?auto=format&fit=crop&w=600&q=80',
-22:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80',
-23:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80',
-24:'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=600&q=80'
+7:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80',
+8:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=700&q=80',
+9:'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=700&q=80',
+10:'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=700&q=80',
+11:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80',
+12:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=700&q=80',
+13:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=700&q=80',
+14:'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=700&q=80',
+15:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80',
+16:'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=700&q=80',
+17:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=700&q=80',
+18:'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=700&q=80',
+19:'https://images.unsplash.com/photo-1557324232-b8917d3c3dcb?auto=format&fit=crop&w=700&q=80',
+20:'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=80',
+21:'https://images.unsplash.com/photo-1612815154858-60aa4c59e8e5?auto=format&fit=crop&w=700&q=80',
+22:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80',
+23:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80',
+24:'https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=700&q=80'
 };
 
 let active='الكل';
@@ -420,10 +406,12 @@ Number.isInteger(x.qty)&&x.qty>0
 const $=id=>document.getElementById(id);
 
 function toast(msg){
-$('toast').textContent=msg;
-$('toast').style.display='block';
+const box=$('toast');
+if(!box)return;
+box.textContent=msg;
+box.style.display='block';
 clearTimeout(window.toastTimer);
-window.toastTimer=setTimeout(()=>$('toast').style.display='none',2200);
+window.toastTimer=setTimeout(()=>box.style.display='none',2200);
 }
 
 function renderCategories(){
@@ -440,7 +428,6 @@ renderProducts();
 
 function renderProducts(){
 const q=$('search').value.trim().toLowerCase();
-
 let arr=products.filter(p=>
 (active==='الكل'||p.c===active)&&
 (`${p.n} ${p.c} ${p.d}`).toLowerCase().includes(q)
@@ -479,7 +466,9 @@ onerror="this.remove();this.parentElement.textContent='${p.e}'"
 }
 
 function saveCart(){
+try{
 localStorage.setItem('rablo_cart',JSON.stringify(cart));
+}catch(error){}
 }
 
 function addToCart(id){
@@ -539,7 +528,6 @@ if(!cart.length){
 toast('السلة فارغة');
 return;
 }
-
 const name=$('customer').value.trim();
 const phone=$('phone').value.trim();
 const wilaya=$('wilaya').value;
