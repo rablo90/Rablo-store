@@ -113,17 +113,35 @@ border-radius:17px;padding:12px;
 box-shadow:var(--shadow);
 display:flex;flex-direction:column;min-width:0
 }
+
+/* تحسين مساحة صور المنتجات */
 .visual{
-height:145px;border-radius:13px;
+height:150px;
+border-radius:13px;
 background:linear-gradient(145deg,#eff6ff,#f8fafc);
-display:flex;align-items:center;justify-content:center;
-font-size:54px;overflow:hidden;padding:8px
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:54px;
+overflow:hidden;
+padding:10px
 }
 .visual img{
-width:100%;height:100%;
-max-width:160px;max-height:125px;
-object-fit:contain;display:block;margin:auto
+width:100%;
+height:100%;
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+object-position:center;
+display:block;
+padding:5px;
+margin:auto;
+transition:transform .25s ease
 }
+.product:hover .visual img{
+transform:scale(1.06)
+}
+
 .product h3{font-size:15px;margin:11px 0 5px}
 .meta{font-size:11px;color:#475569;margin-top:7px}
 .desc{
@@ -219,7 +237,7 @@ z-index:5;font-size:13px
 .hero{grid-template-columns:1fr;padding-top:27px}
 .hero-visual{min-height:110px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.visual{height:125px}
+.visual{height:130px}
 .tools{grid-template-columns:1fr}
 .formgrid{grid-template-columns:1fr}
 .features{grid-template-columns:1fr}
@@ -429,7 +447,13 @@ arr.map(p=>`
 <article class="product">
 <div class="visual">
 ${productImages[p.id]?
-`<img src="${productImages[p.id]}" alt="${p.n}" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.textContent='${p.e}'">`
+`<img
+src="${productImages[p.id]}"
+alt="${p.n}"
+loading="lazy"
+decoding="async"
+onerror="this.remove();this.parentElement.textContent='${p.e}'"
+>`
 :p.e}
 </div>
 <div class="meta">${p.c}</div>
