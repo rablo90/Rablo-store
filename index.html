@@ -26,7 +26,7 @@ button{cursor:pointer}
 .wrap{width:min(1120px,calc(100% - 28px));margin:auto}
 
 header{
-background:linear-gradient(130deg,var(--navy),#1d3557);
+background:radial-gradient(circle at 82% 65%,#2563eb55 0,transparent 30%),linear-gradient(130deg,#0b1220,#172b4d 65%,#1e40af);
 color:#fff;padding:15px 0 30px
 }
 .nav{
@@ -46,7 +46,7 @@ border:1px solid #ffffff35;
 border-radius:12px;padding:9px 12px
 }
 .hero{
-padding:36px 0 12px;display:grid;
+padding:42px 0 20px;display:grid;
 grid-template-columns:1.5fr 1fr;
 gap:20px;align-items:center
 }
@@ -55,11 +55,31 @@ font-size:clamp(27px,5vw,43px);
 line-height:1.2;margin:0 0 12px
 }
 .hero p{color:#dbeafe;line-height:1.9;margin:0 0 18px}
+
+.hero-kicker{display:inline-flex;align-items:center;gap:6px;color:#bfdbfe;background:#ffffff12;border:1px solid #ffffff25;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:750;margin-bottom:13px}
+.hero p{max-width:570px}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero-hint{font-size:12px;color:#bfdbfe}
+.cta{box-shadow:0 8px 22px #00000022;transition:transform .2s,background .2s}
+.cta:hover{background:#93c5fd;transform:translateY(-2px)}
+.device-main{width:116px;height:164px;border:5px solid #dbeafe;border-radius:23px;background:linear-gradient(160deg,#2563eb,#0f172a);box-shadow:0 15px 35px #02061788;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transform:rotate(-8deg);z-index:1}
+.device-main span{font-size:52px;line-height:1}
+.device-main b{font-size:10px;letter-spacing:2px;line-height:1.25;color:#dbeafe;text-align:center}
+.device-float{position:absolute;width:58px;height:58px;border:1px solid #ffffff55;border-radius:18px;background:#ffffffed;display:grid;place-items:center;font-size:29px;box-shadow:0 10px 25px #02061733}
+.float-one{top:28px;right:16%}
+.float-two{bottom:44px;right:19%;transform:rotate(9deg)}
+.float-three{top:48px;left:13%;transform:rotate(8deg)}
+.visual-caption{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#dbeafe;font-size:11px;letter-spacing:.3px}
+.hero-visual:before,.hero-visual:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:230px;height:230px}
+.hero-visual:after{width:300px;height:300px}
+
 .hero-visual{
-border:1px solid #ffffff25;
-background:linear-gradient(140deg,#ffffff18,#ffffff08);
-border-radius:24px;min-height:170px;
-display:grid;place-items:center;
+border:1px solid #ffffff30;
+background:linear-gradient(145deg,#ffffff20,#ffffff08);
+border-radius:26px;min-height:225px;
+display:flex;align-items:center;justify-content:center;
+position:relative;overflow:hidden;
+box-shadow:0 22px 55px #02061755;
 font-size:clamp(60px,10vw,100px);
 letter-spacing:8px
 }
@@ -230,8 +250,8 @@ z-index:5;font-size:13px
 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:620px){
-.hero{grid-template-columns:1fr;padding-top:27px}
-.hero-visual{min-height:110px}
+.hero{grid-template-columns:1fr;padding-top:27px;gap:24px}
+.hero-visual{min-height:190px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .visual{height:130px}
 .tools{grid-template-columns:1fr}
@@ -267,11 +287,18 @@ FR <span>STORE</span>
 
 <div class="hero">
 <div>
-<h1>كل التكنولوجيا اللي تحتاجها في مكان واحد</h1>
-<p>اكتشف الهواتف، الساعات الذكية، السماعات، الحواسيب والإلكترونيات. اختَر منتجاتك وأرسل طلبك مباشرة عبر واتساب.</p>
-<a class="cta" href="#catalog">اكتشف المنتجات</a>
+<div class="hero-kicker">✨ مرحباً بك في FR STORE</div>
+<h1>كل التكنولوجيا اللي تحتاجها<br>في مكان واحد</h1>
+<p>هواتف، ساعات ذكية، سماعات، حواسيب وإكسسوارات. اكتشف تشكيلتنا واختر ما يناسبك، واطلب بسهولة عبر واتساب.</p>
+<div class="hero-actions"><a class="cta" href="#catalog">اكتشف المنتجات <span aria-hidden="true">←</span></a><span class="hero-hint">طلب سهل • تواصل مباشر</span></div>
 </div>
-<div class="hero-visual" aria-label="أجهزة إلكترونية">📱 🎧 ⌚</div>
+<div class="hero-visual" aria-label="تشكيلة من الأجهزة الإلكترونية">
+<div class="device-main"><span>📱</span><b>SMART<br>TECH</b></div>
+<div class="device-float float-one">🎧</div>
+<div class="device-float float-two">⌚</div>
+<div class="device-float float-three">💻</div>
+<div class="visual-caption">اختيارات تقنية في مكان واحد</div>
+</div>
 </div>
 </div>
 </header>
