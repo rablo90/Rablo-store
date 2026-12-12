@@ -63,8 +63,11 @@ main{padding:22px 0 40px;min-width:0}
 .primary{background:var(--blue);color:white;flex:1}
 .secondary{background:#eef2f7;color:#1e293b}
 .details-btn{width:100%;margin-top:9px;border:1px solid #dbeafe;background:#eff6ff;color:#1d4ed8}
-.card-top{position:absolute;top:8px;left:8px;z-index:2}
-.fav-btn{width:37px;height:37px;min-height:37px;padding:0;background:#fff;color:#64748b;border:1px solid #e2e8f0;border-radius:50%;font-size:19px;box-shadow:0 3px 10px #0001}
+
+/* مكان زر المفضلة: أعلى يمين الصورة */
+.card-top{position:absolute;top:9px;right:9px;left:auto;z-index:3}
+.fav-btn{width:38px;height:38px;min-height:38px;padding:0;background:#fff;color:#64748b;border:1px solid #e2e8f0;border-radius:50%;font-size:20px;line-height:1;display:grid;place-items:center;box-shadow:0 3px 10px #0002;transition:transform .2s,background .2s}
+.fav-btn:active{transform:scale(.9)}
 .fav-btn.saved{color:#e11d48;background:#fff1f2;border-color:#fecdd3}
 .modal-backdrop{position:fixed;inset:0;background:#020617b8;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
 .modal-backdrop.show{display:flex}
@@ -127,12 +130,13 @@ footer{background:var(--navy);color:#cbd5e1;padding:24px 0;text-align:center;fon
 .product h3{font-size:14px}.desc{font-size:11px;line-height:1.65;min-height:42px}
 .price{font-size:13px;margin:8px 0}.primary,.secondary{font-size:11px;padding:9px 6px;min-height:37px}
 .tools{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.features{grid-template-columns:1fr}
+.card-top{top:8px;right:8px;left:auto}
+.fav-btn{width:35px;height:35px;min-height:35px;font-size:19px}
 }
 </style>
 </head>
 <body>
-<header>
-<div class="wrap">
+<header><div class="wrap">
 <nav class="nav">
 <div>
 <div class="brand">
@@ -169,8 +173,7 @@ footer{background:var(--navy);color:#cbd5e1;padding:24px 0;text-align:center;fon
 <div class="visual-caption">اختيارات تقنية في مكان واحد</div>
 </div>
 </div>
-</div>
-</header>
+</div></header>
 
 <main class="wrap" id="catalog">
 <div class="section-title"><h2>تسوّق حسب احتياجك</h2><span class="small" id="resultCount"></span></div>
@@ -204,11 +207,7 @@ footer{background:var(--navy);color:#cbd5e1;padding:24px 0;text-align:center;fon
 <p class="note">شاركنا رأيك في تجربتك. التقييم يُحفظ على هذا الجهاز فقط ولا يظهر للزوار الآخرين.</p>
 <div class="review-form">
 <div><label>تقييمك من 5 نجوم</label><div class="stars-input" id="starPicker">
-<button class="star-choice selected" data-star="1" aria-label="نجمة واحدة">★</button>
-<button class="star-choice selected" data-star="2" aria-label="نجمتان">★</button>
-<button class="star-choice selected" data-star="3" aria-label="ثلاث نجوم">★</button>
-<button class="star-choice selected" data-star="4" aria-label="أربع نجوم">★</button>
-<button class="star-choice selected" data-star="5" aria-label="خمس نجوم">★</button>
+<button class="star-choice selected" data-star="1">★</button><button class="star-choice selected" data-star="2">★</button><button class="star-choice selected" data-star="3">★</button><button class="star-choice selected" data-star="4">★</button><button class="star-choice selected" data-star="5">★</button>
 </div></div>
 <input id="reviewName" maxlength="40" placeholder="اسمك (اختياري)">
 <textarea id="reviewText" maxlength="500" placeholder="اكتب رأيك أو اقتراحك..."></textarea>
@@ -229,7 +228,6 @@ footer{background:var(--navy);color:#cbd5e1;padding:24px 0;text-align:center;fon
 <p>للطلب والاستفسار: <span dir="ltr" style="display:inline-block;unicode-bidi:isolate">00213 777 693 100</span></p>
 <p>© <span id="year"></span> FR STORE</p>
 </div></footer>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="modal-backdrop" id="productModal" onclick="if(event.target===this)closeDetails()">
@@ -240,11 +238,7 @@ footer{background:var(--navy);color:#cbd5e1;padding:24px 0;text-align:center;fon
 <h2 id="modalTitle"></h2>
 <div class="modal-desc" id="modalDescription"></div>
 <div class="availability">حالة التوفر والسعر: يتم تأكيدهما مباشرة مع المتجر عبر واتساب.</div>
-<div class="modal-buy">
-<label for="modalQty">الكمية</label>
-<input id="modalQty" type="number" min="1" max="99" value="1">
-<button class="primary" id="modalAddButton">أضف للسلة</button>
-</div>
+<div class="modal-buy"><label for="modalQty">الكمية</label><input id="modalQty" type="number" min="1" max="99" value="1"><button class="primary" id="modalAddButton">أضف للسلة</button></div>
 </section>
 </div>
 
@@ -305,7 +299,7 @@ const productImages={
 };
 const $=id=>document.getElementById(id);
 let active='الكل',view='all',selectedStars=5,cart=[],favorites=[],reviews=[];
-function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
+function load(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
 cart=load('rablo_cart',[]).filter(x=>x&&products.some(p=>p.id===x.id)&&Number.isInteger(x.qty)&&x.qty>0);
 favorites=load('fr_favorites',[]).filter(id=>products.some(p=>p.id===id));
 reviews=load('fr_reviews',[]).filter(r=>r&&typeof r.text==='string'&&Number.isInteger(r.stars));
